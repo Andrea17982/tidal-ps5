@@ -30,7 +30,7 @@ Contesto operativo per riprendere lo sviluppo di **Marea** (in precedenza `Signa
 | `lab/build-marea.sh` | Script Bash eseguito nel container Docker: patch temporanee su BrowserPS5 `poc/` e compilazione di `browser_gpu.elf` → `/out/marea-ui.elf` |
 | `lab/prepare-browser.py` | Verifica SHA-256 di `BrowserPS5.elf`, estrae `libWebKit.so` e file titolo `PPSA97024`, copia header WebKit/JSC e aggiunge la dichiarazione `WKPageGetWebPageIDForBrowserPS5` |
 | `lab/headers.cjs` | Fetch parziale (`blob:none`) dei 498 header API WebKit/JavaScriptCore al commit fissato |
-| `lab/package.py` | Assembla `lab/build/package/PPSA97386/` (`param.json`, licenze, `marea.html`, `browser.elf`, icone/splash BC7 con Pillow e `ispc_texcomp`; richiede `C:/Windows/Fonts/arialbd.ttf`) |
+| `lab/package.py` | Assembla `lab/build/package/PPSA97386/` (`param.json`, licenze, `marea.html`, `browser.elf`, icone/splash BC7 con Pillow e `ispc_texcomp`) |
 | `lab/pack.mjs` | Genera `lab/Marea.html` incorporando `Marea/stereo.flac` in base64 e aggiungendo supporto Gamepad API / diagnostica MSE+EME |
 | `lab/verify-browser.ps1` | Scarica e verifica SHA-256 di `BrowserPS5-1.0.0-rc17.zip` e `BrowserPS5.elf` |
 | `lab/test-marea.mjs` | Test E2E offline in Chromium (Playwright) a 1080p: integrità FLAC, navigazione tastiera, play/stop/restart/ended, gamepad simulato |
@@ -41,7 +41,7 @@ Contesto operativo per riprendere lo sviluppo di **Marea** (in precedenza `Signa
 | `lab/Marea.html` | Pagina TV autocontenuta (con FLAC base64) generata da `node lab/pack.mjs` |
 | `lab/README.md` | Cronologia delle prove precedenti alla compilazione 0.3 |
 | `assets/` | SVG leggeri animati usati nel README (`hero.svg`, `architecture.svg`) |
-| `output/` | `README.md` (snapshot 0.3), `SHA256SUMS.txt` (hash archivio pre-rinomina), `Marea-TV.png` (anteprima UI). Gli ZIP sono esclusi da git (74 MiB, riproducibili) |
+| `output/` | `README.md` (snapshot 0.3), `SHA256SUMS.txt` (hash degli archivi Signal e Marea), `Marea-TV.png` (anteprima UI). Gli ZIP sono esclusi da git (74 MiB, riproducibili) |
 | `lab/build/` | **Esclusa da git.** Contiene cache download BrowserPS5, clone parziale WebKit, SDK estratto, dipendenze Python, build Windows/PS5, `package/PPSA97386/`, ZIP di build, `compile.log`, riferimento API PS5Upload (`api.json`, `api.md`) e script one-off (`official.cjs`, `preview.cjs`) |
 
 ## Stato attuale (rinomina a Marea del 2026-12-21; ultima build console 2026-12-20)
@@ -82,9 +82,13 @@ Le patch vengono applicate solo nella copia temporanea `/tmp/poc` dentro il cont
 | `BrowserPS5.elf` (installer rc17) | `61a5cb6848dcb3c145c22e24a1433b66801d7770b8331f00b25a2fea3f80a575` |
 | WebKit API headers | commit `95075894acb3349f591612e69cb586e157acb09f` (498 header) |
 | `signal-ui.elf` / `browser.elf` (build pre-rinomina 20 dic 2026) | `323A01D8B717B3FCD6EB50F44FCB3D4561C286238CB2AEB8D64C64BC04B4FFA7` (riproducibile su 2 compilazioni) |
+| `Marea-0.3-PS5.zip` (Soffio, 21 dic 2026) | `FB53B4A4E015B7A89A9033C5E12CFB426F9CF0C2CF49DC09A8DBAF8B749DCF14` |
+| `browser.elf` (Marea 0.3) | `8643ABA2382A60402E2A27B0CA47C084BF7657897E2F5ED9ECFAE64344FD075C` |
 | `Signal-0.3-PS5.zip` (archivio pre-rinomina, 77.513.640 byte) | `11310AC9D52E88FA72EAD46AD1F50D763C6B515CE563499D8C91F45F7BCE1086` |
 
 ### Risultati già verificati
+
+- **Soffio, 21 dicembre 2026**. Build locale con `./lab/rebuild.ps1`, ZIP verificato (33 voci, licenze, icona, HTML e binario Marea). Test JS e Chromium offline superati, inclusa la decodifica del logo. La pagina incorpora `Marea/soffio.svg`. Per aggiornare anche dashboard e splash esportare lo stesso SVG a 512×512 in `assets/icon0.png`. Nessun invio alla console.
 
 - **BrowserPS5 rc17 su PS5 13.60**: installato e avviato.
 - **Test LAN su PS5 (`lab/serve.mjs`, build pre-rinomina)**: FLAC dichiarato supportato; eventi `playing` ed `ended` distanti `2,006 s`; MSE e Gamepad API presenti; EME assente nella pagina HTTP locale (non conclusivo per HTTPS).
@@ -104,7 +108,7 @@ Le patch vengono applicate solo nella copia temporanea `/tmp/poc` dentro il cont
 3. **Riavvio completo della console**: confermare il caricamento di Marea dalla dashboard dopo cold boot (con ShadowMountPlus, loader locale e `PPSA97024` presenti).
 4. **Accesso e riproduzione TIDAL**: verificare in seguito se `https://listen.tidal.com/` / `https://tidal.com/` risponde senza HTTP 403, se EME/DRM è presente su HTTPS, login dell'utente (solo in prima persona) e ascolto di un brano intero con verifica della qualità.
 5. **Piano B (SDK ufficiale TIDAL)**: valutare [OAuth con PKCE e API/SDK ufficiale](https://developer.tidal.com/documentation/api-sdk/api-sdk-overview) solo se necessario e solo dopo conferma di TIDAL sul supporto a brani interi e FLAC (le API pubbliche documentano anteprime). Nessuna password nel frontend.
-6. **Ricompilazione post-rinomina**: eseguire `./lab/rebuild.ps1` per generare `lab/build/Marea-0.3-PS5.zip` (con `marea-ui.elf`, `marea.html`, `marea-data`, `titleName: "Marea"`, icona `M A R E A`), aggiornare gli SHA-256 in questo file / `README.md` / `output/SHA256SUMS.txt` e reinstallare su PS5 solo su conferma esplicita dell'utente.
+6. **Verifica su PS5** della build Marea con Soffio solo dopo conferma esplicita per l’installazione.
 7. **Pulizia minore locale** (opzionale, non bloccante): esistono `debug.log` nella radice (warning ANGLE/Vulkan innocui) e residui della build pre-rinomina (`output/Signal-0.3-PS5.zip`, `lab/build/signal-ui.elf` con carattere finale sporco `\uf00d`); tutti ignorati da git.
 
 ## Comandi di sviluppo principali
@@ -114,8 +118,7 @@ Eseguire dalla radice del repository:
 ```powershell
 # Ricompilazione completa pacchetto PS5 (genera lab/build/Marea-0.3-PS5.zip, nessun invio alla PS5)
 # Richiede: Docker Desktop Linux con immagine locale evo-player/ps5-dev:llvm18-sdk-v0.42,
-#           Node.js, Git, Python 3.14 (installa pillow==13.0.0 e ispc_texcomp==1.0.1 in lab/build/deps),
-#           font Windows C:/Windows/Fonts/arialbd.ttf
+#           Node.js, Git, Python 3.14 (installa pillow==13.0.0 e ispc_texcomp==1.0.1 in lab/build/deps)
 ./lab/rebuild.ps1
 # Oppure specificando l'interprete Python:
 ./lab/rebuild.ps1 -Python "C:\percorso\python.exe"

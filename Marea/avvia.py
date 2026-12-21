@@ -5,6 +5,8 @@ class Player(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ('/', '/index.html'):
             data, mime = (root/'index.html').read_bytes(), 'text/html; charset=utf-8'
+        elif self.path == '/soffio.svg':
+            data, mime = (root/'soffio.svg').read_bytes(), 'image/svg+xml'
         elif self.path == '/stereo.flac':
             data, mime = (root/'stereo.flac').read_bytes(), 'audio/flac'
         else:

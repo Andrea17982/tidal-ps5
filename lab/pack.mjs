@@ -5,6 +5,9 @@ function replace(from,to){
  if(!html.includes(from)) throw Error('Sorgente Marea cambiata: '+from)
  html=html.replace(from,()=>to)
 }
+const soffio='data:image/svg+xml;base64,'+read('soffio.svg').toString('base64')
+replace('href="soffio.svg"', 'href="'+soffio+'"')
+replace('src="soffio.svg"', 'src="'+soffio+'"')
 replace('src="stereo.flac"', 'src="data:audio/flac;base64,'+read('stereo.flac').toString('base64')+'"')
 replace('Prototipo indipendente','Edizione TV 0.3')
 replace('link.focus();',`btn.focus();

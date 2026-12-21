@@ -1,6 +1,6 @@
 # Marea 0.3 per PS5
 
-> Nota: snapshot aggiornato dopo la rinomina del progetto da `Signal` a **Marea** (21 dicembre 2026). L'ultima build compilata e installata su console risale al 20 dicembre 2026 (riferimento `Signal-0.3-PS5.zip` in `SHA256SUMS.txt`). Ricompilare con `./lab/rebuild.ps1` per generare `Marea-0.3-PS5.zip`.
+> Marea 0.3 con icona Soffio è stata compilata il 21 dicembre 2026 e verificata sul PC. La console conserva Signal 0.3 del 20 dicembre. Gli hash dei due archivi sono in `SHA256SUMS.txt`.
 
 Build di prova indipendente del 20 dicembre 2026. La schermata TV e il controllo audio funzionano in locale. Il catalogo TIDAL richiede il sito ufficiale e la sua compatibilità con il browser. In questa sessione il sito ha negato l’accesso prima del login con HTTP 403. Non è stato possibile verificare l’ascolto di brani o la qualità dello streaming.
 

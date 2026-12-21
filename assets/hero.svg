@@ -43,7 +43,19 @@
 
     <!-- Title & description -->
     <g transform="translate(72, 138)" font-family="Arial, Helvetica, sans-serif">
-      <text x="0" y="0" fill="#f4faf9" font-size="58" font-weight="700" letter-spacing="-1.6">Marea 0.3</text>
+      <g transform="translate(-5 -55) scale(.068)">
+          <defs>
+            <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a2621"/>
+              <stop offset="1" stop-color="#171410"/>
+            </linearGradient>
+          </defs>
+          <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#ink)"/>
+          <rect x="64.5" y="64.5" width="895" height="895" rx="207.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+          <path fill="#f7f3ec" d="M190 586C444 563 464 251 702 251C846 251 866 435 728 435C511 435 490 648 190 586Z"/>
+          <path fill="#62b8ff" d="M272 679C503 706 556 515 708 515C825 515 827 678 711 678C579 678 476 816 272 679Z"/>
+      </g>
+      <text x="76" y="0" fill="#f4faf9" font-size="58" font-weight="700" letter-spacing="-1.6">Marea 0.3</text>
       <text x="0" y="42" fill="#c7d8df" font-size="20">Build di prova indipendente per FLAC stereo locale</text>
       <text x="0" y="70" fill="#95b0bc" font-size="20">e verifica di TIDAL Web dentro BrowserPS5.</text>
     </g>
@@ -60,7 +72,7 @@
       <text x="488" y="20" text-anchor="middle" fill="#68f2c8">Solo locale · no proxy</text>
     </g>
 
-    <!-- 21-bar Marea waveform (same proportions as Marea/index.html & lab/package.py) -->
+    <!-- 21-bar Marea waveform (same proportions as Marea/index.html e lab/package.py) -->
     <g transform="translate(736, 0)" fill="url(#barGrad)">
       <rect x="0"   y="148" width="10" height="24"  rx="5"><animate attributeName="height" values="18;32;18"   dur="2.8s" begin="0.00s" repeatCount="indefinite"/><animate attributeName="y" values="151;144;151" dur="2.8s" begin="0.00s" repeatCount="indefinite"/></rect>
       <rect x="19"  y="136" width="10" height="48"  rx="5"><animate attributeName="height" values="38;60;38"   dur="2.8s" begin="0.12s" repeatCount="indefinite"/><animate attributeName="y" values="141;130;141" dur="2.8s" begin="0.12s" repeatCount="indefinite"/></rect>

@@ -18,6 +18,8 @@ Allo stato attuale (versione **0.3**) la schermata TV e la riproduzione FLAC loc
 
 ## Anteprima UI
 
+L’icona [Soffio](Marea/soffio.svg) compare nell’interfaccia TV e nella schermata di avvio. Il pacchetto usa [icon0.png](assets/icon0.png) a 512 × 512 pixel per la dashboard.
+
 <p align="center">
   <img src="output/Marea-TV.png" alt="Schermata TV di Marea 0.3 a 1080p" width="88%" />
 </p>
@@ -85,7 +87,7 @@ Il primo avvio misurato ha richiesto circa **11 secondi** (la schermata iniziale
 
 ## Build e test locali
 
-Prerequisiti per la ricompilazione completa del pacchetto PS5: **Node.js**, **Git**, **Python 3.14**, **Docker Desktop Linux** con l'immagine locale `evo-player/ps5-dev:llvm18-sdk-v0.42` (`prospero-clang` 18 + `ps5-payload-sdk` v0.42) e font di sistema Windows `C:/Windows/Fonts/arialbd.ttf` (usato da `lab/package.py` per `icon0.png`).
+Prerequisiti per la ricompilazione completa del pacchetto PS5: **Node.js**, **Git**, **Python 3.14**, **Docker Desktop Linux** con l'immagine locale `evo-player/ps5-dev:llvm18-sdk-v0.42` (`prospero-clang` 18 + `ps5-payload-sdk` v0.42).
 
 ```powershell
 # Ricompilazione completa (produce lab/build/Marea-0.3-PS5.zip, nessun invio alla console)
@@ -130,6 +132,8 @@ Le modifiche vengono applicate solo nella copia temporanea `/tmp/poc` dentro il 
 | `BrowserPS5-1.0.0-rc17.zip` | `7d27a7c7f1cc42d40697833a4040646cf9b43854dc214c649681a0283b08d04b` |
 | `BrowserPS5.elf` (installer) | `61a5cb6848dcb3c145c22e24a1433b66801d7770b8331f00b25a2fea3f80a575` |
 | `browser.elf` (build pre-rinomina del 20 dic 2026) | `323A01D8B717B3FCD6EB50F44FCB3D4561C286238CB2AEB8D64C64BC04B4FFA7` |
+| `Marea-0.3-PS5.zip` (Soffio, 21 dic 2026) | `FB53B4A4E015B7A89A9033C5E12CFB426F9CF0C2CF49DC09A8DBAF8B749DCF14` |
+| `browser.elf` (Marea 0.3) | `8643ABA2382A60402E2A27B0CA47C084BF7657897E2F5ED9ECFAE64344FD075C` |
 | `Signal-0.3-PS5.zip` (archivio pre-rinomina, 74 MiB) | `11310AC9D52E88FA72EAD46AD1F50D763C6B515CE563499D8C91F45F7BCE1086` |
 
 </details>
@@ -143,7 +147,7 @@ Le modifiche vengono applicate solo nella copia temporanea `/tmp/poc` dentro il 
 | BrowserPS5 RN originale | `/data/homebrew/PPSA97024/` |
 | Installer rc17 (senza autostart) | `/data/pldmgr/payloads/local/browserps5/BrowserPS5.elf` |
 
-> Nota: l'installazione eseguita il 20 dicembre 2026 sulla console usa ancora la build precedente alla rinomina (`signal.html` / `signal-data`). Per applicare il nome **Marea** anche sulla PS5 occorre ricompilare con `./lab/rebuild.ps1` e reinstallare il pacchetto `PPSA97386`.
+> Nota: l'installazione eseguita il 20 dicembre 2026 sulla console usa ancora la build precedente alla rinomina (`signal.html` / `signal-data`). Il pacchetto con la nuova icona è stato compilato e verificato sul PC. La verifica sulla console resta da fare.
 
 La configurazione `web-env.txt` ereditata dal pacchetto imposta `JSC_useSharedArrayBuffer=true` e `MSE_MAX_BUFFER_SIZE=video:128M,audio:16M`.
 

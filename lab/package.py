@@ -3,7 +3,7 @@ import sys, shutil, json, math
 base=Path(__file__).resolve().parent
 b=base/'build'
 sys.path.insert(0,str(b/'deps'))
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw
 import ispc_texcomp as tex
 tid='PPSA97386'
 out=b/'package'/tid
@@ -18,24 +18,25 @@ param['localizedParameters']={'defaultLanguage':'en-US',**{k:{'titleName':'Marea
 for file in ['LICENSE','THIRD-PARTY-NOTICES.md']:
  shutil.copyfile(b/'browser/BrowserPS5-1.0.0-rc17'/file,out/file)
 def art(w,h):
- icon=w==h
  img=Image.new('RGB',(w,h))
  pix=img.load()
  for y in range(h):
   for x in range(w):
-   glow=math.exp(-((x/w-(.54 if icon else .79))**2+(y/h-.38)**2)*6)
+   glow=math.exp(-((x/w-.79)**2+(y/h-.38)**2)*6)
    pix[x,y]=(int(5+11*glow),int(15+61*glow),int(26+56*glow))
  d=ImageDraw.Draw(img)
- cx,cy=(w*.5,h*.4) if icon else (w*.78,h*.44)
+ cx,cy=(w*.78,h*.44)
  for i,k in enumerate([2,4,7,5,3,6,10,13,9,5,3,5,8,11,7,4,2,4,6,3,1]):
   x=cx+(i-10)*h*.038
   r=h*.011
   l=k*h*.015
   d.rounded_rectangle((x-r,cy-l,x+r,cy+l),r,fill='#68f2c8')
- if icon:
-  d.text((cx,h*.78),'M A R E A',font=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',66),anchor='mm',fill='white')
+ with Image.open(logo) as mark:
+  mark=mark.convert('RGBA').resize((320,320),Image.Resampling.LANCZOS)
+  img.paste(mark,(int(w*.22)-160,int(cy)-160),mark)
  return img
-art(512,512).save(meta/'icon0.png')
+logo=base.parent/'assets/icon0.png'
+shutil.copyfile(logo,meta/'icon0.png')
 im=art(1920,1080)
 im.save(meta/'pic0.png')
 (out/'splash-rn.raw').write_bytes(im.tobytes())
