@@ -24,7 +24,7 @@ const script=`<script>
  link.addEventListener('click',function(){report('tidal')})
 })()
 </script>`
-const page=readFileSync(new URL('./Signal.html',import.meta.url),'utf8').replace('</html>',script+'</html>')
+const page=readFileSync(new URL('./Marea.html',import.meta.url),'utf8').replace('</html>',script+'</html>')
 const once=page.replace('</html>', `<script>
 (function(){
  var done=false

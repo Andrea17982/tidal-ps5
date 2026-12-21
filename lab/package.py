@@ -8,12 +8,12 @@ import ispc_texcomp as tex
 tid='PPSA97386'
 out=b/'package'/tid
 shutil.copytree(b/'browser/title',out,dirs_exist_ok=True)
-shutil.copyfile(b/'signal-ui.elf',out/'browser.elf')
-shutil.copyfile(base/'Signal.html',out/'signal.html')
+shutil.copyfile(b/'marea-ui.elf',out/'browser.elf')
+shutil.copyfile(base/'Marea.html',out/'marea.html')
 meta=out/'sce_sys'
 param=json.loads((meta/'param.json').read_text())
-param.update(titleId=tid,conceptId=tid[4:],contentId='UP9000-'+tid+'_00-SIGNALMUSIC00001')
-param['localizedParameters']={'defaultLanguage':'en-US',**{k:{'titleName':'Signal'} for k in ('en-US','it-IT')}}
+param.update(titleId=tid,conceptId=tid[4:],contentId='UP9000-'+tid+'_00-MAREAMUSIC000001')
+param['localizedParameters']={'defaultLanguage':'en-US',**{k:{'titleName':'Marea'} for k in ('en-US','it-IT')}}
 (meta/'param.json').write_text(json.dumps(param,indent=2))
 for file in ['LICENSE','THIRD-PARTY-NOTICES.md']:
  shutil.copyfile(b/'browser/BrowserPS5-1.0.0-rc17'/file,out/file)
@@ -33,7 +33,7 @@ def art(w,h):
   l=k*h*.015
   d.rounded_rectangle((x-r,cy-l,x+r,cy+l),r,fill='#68f2c8')
  if icon:
-  d.text((cx,h*.78),'S I G N A L',font=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',66),anchor='mm',fill='white')
+  d.text((cx,h*.78),'M A R E A',font=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',66),anchor='mm',fill='white')
  return img
 art(512,512).save(meta/'icon0.png')
 im=art(1920,1080)

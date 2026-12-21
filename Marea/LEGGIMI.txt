@@ -1,4 +1,4 @@
-SIGNAL 0.1 | Test del player web TIDAL su PS5 13.60
+MAREA 0.1 | Test del player web TIDAL su PS5 13.60
 
 Questa pagina di prova apre https://listen.tidal.com/ nella stessa finestra.
 Richiede un browser sulla console che consenta di aprire un URL a scelta.

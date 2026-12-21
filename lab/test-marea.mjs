@@ -9,10 +9,10 @@ try{
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  page.setDefaultTimeout(5000)
- await page.goto(process.argv[2] || new URL('./Signal.html',import.meta.url).href)
+ await page.goto(process.argv[2] || new URL('./Marea.html',import.meta.url).href)
  assert.equal(await page.locator('a').getAttribute('href'),'https://listen.tidal.com/')
  const src=await page.locator('audio').getAttribute('src')
- assert.deepEqual(Buffer.from(src.split(',')[1],'base64'),readFileSync(new URL('../Signal/stereo.flac',import.meta.url)))
+ assert.deepEqual(Buffer.from(src.split(',')[1],'base64'),readFileSync(new URL('../Marea/stereo.flac',import.meta.url)))
  assert(await page.evaluate(()=>document.activeElement.tagName==='BUTTON' && document.body.scrollHeight<=innerHeight))
  await page.keyboard.press('ArrowLeft')
  assert(await page.evaluate(()=>document.activeElement.tagName==='A'))

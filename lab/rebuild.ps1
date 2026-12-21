@@ -21,11 +21,11 @@ try {
     }
     node pack.mjs
     Check-Result
-    docker run --rm --network none --mount "type=bind,source=$PWD,target=/in,readonly" --mount "type=bind,source=$PWD/build,target=/out" evo-player/ps5-dev:llvm18-sdk-v0.42 bash /in/build-signal.sh
+    docker run --rm --network none --mount "type=bind,source=$PWD,target=/in,readonly" --mount "type=bind,source=$PWD/build,target=/out" evo-player/ps5-dev:llvm18-sdk-v0.42 bash /in/build-marea.sh
     Check-Result
     & $Python package.py
     Check-Result
-    & $Python -c "import shutil;shutil.make_archive('build/Signal-0.3-PS5','zip','build/package','PPSA97386')"
+    & $Python -c "import shutil;shutil.make_archive('build/Marea-0.3-PS5','zip','build/package','PPSA97386')"
     Check-Result
-    Get-FileHash build/Signal-0.3-PS5.zip
+    Get-FileHash build/Marea-0.3-PS5.zip
 } finally {Pop-Location}

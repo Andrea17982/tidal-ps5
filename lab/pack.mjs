@@ -1,8 +1,8 @@
 import {readFileSync,writeFileSync} from 'node:fs'
-const read=name=>readFileSync(new URL('../Signal/'+name,import.meta.url))
+const read=name=>readFileSync(new URL('../Marea/'+name,import.meta.url))
 let html=read('index.html').toString()
 function replace(from,to){
- if(!html.includes(from)) throw Error('Sorgente Signal cambiata: '+from)
+ if(!html.includes(from)) throw Error('Sorgente Marea cambiata: '+from)
  html=html.replace(from,()=>to)
 }
 replace('src="stereo.flac"', 'src="data:audio/flac;base64,'+read('stereo.flac').toString('base64')+'"')
@@ -36,5 +36,5 @@ replace('TIDAL Web','La tua musica')
 replace('Accedi sul sito ufficiale. Se il player si apre, scegli la qualità Alta e prova un brano intero.',"Apri il player ufficiale TIDAL per accedere. Puoi provare l’audio stereo anche senza Internet.")
 replace('Test locale · 16 bit / 44,1 kHz · Prima a sinistra, poi a destra','FLAC · 16 bit / 44,1 kHz · Prima a sinistra, poi a destra')
 replace('File riprodotto. Hai sentito i due toni? La qualità di TIDAL va verificata nel player.','Test completato · Hai sentito entrambi i canali?')
-writeFileSync(new URL('./Signal.html',import.meta.url),html)
+writeFileSync(new URL('./Marea.html',import.meta.url),html)
 

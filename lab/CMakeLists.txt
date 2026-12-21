@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(SignalLab LANGUAGES C)
+project(MareaLab LANGUAGES C)
 enable_testing()
 add_executable(check_flac check_flac.c)
 add_test(NAME fixture COMMAND check_flac "${CMAKE_CURRENT_SOURCE_DIR}/tone.flac")
