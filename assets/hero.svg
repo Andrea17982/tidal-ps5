@@ -1,110 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Marea 0.3 per PS5">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="236" viewBox="0 0 1120 236" role="img" aria-label="Marea · PS5">
   <defs>
-    <radialGradient id="glow" cx="77%" cy="48%" r="42%">
-      <stop offset="0%" stop-color="#196668" stop-opacity="0.72"/>
-      <stop offset="55%" stop-color="#113840" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#091319" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0c1a22"/>
-      <stop offset="100%" stop-color="#091319"/>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#161411"/>
+      <stop offset="1" stop-color="#142537"/>
     </linearGradient>
-    <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#8ef7d8"/>
-      <stop offset="100%" stop-color="#43d6ad"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#68f2c8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#68f2c8" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#68f2c8" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="cardClip">
-      <rect x="1" y="1" width="1198" height="318" rx="24"/>
-    </clipPath>
-    <clipPath id="lineClip">
-      <rect x="72" y="294" width="1056" height="4" rx="2"/>
-    </clipPath>
+    <clipPath id="frame"><rect width="1120" height="236" rx="32"/></clipPath>
+    <style>
+      @keyframes onda { to { transform:translate(-28px,10px) } }
+      .crest { animation:onda 4s ease-in-out infinite alternate }
+      .swell { animation:onda 5s ease-in-out infinite alternate-reverse }
+      @media (prefers-reduced-motion: reduce) { g { animation:none !important } }
+    </style>
   </defs>
-
-  <g clip-path="url(#cardClip)">
-    <rect width="1200" height="320" fill="url(#cardBg)"/>
-    <rect width="1200" height="320" fill="url(#glow)">
-      <animate attributeName="opacity" values="0.68;1;0.68" dur="7s" repeatCount="indefinite"/>
-    </rect>
-
-    <!-- Header label -->
-    <g transform="translate(72, 66)" font-family="Arial, Helvetica, sans-serif">
-      <circle cx="5" cy="-5" r="4" fill="#68f2c8">
-        <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
-      </circle>
-      <text x="20" y="0" fill="#68f2c8" font-size="14" font-weight="700" letter-spacing="4">MAREA</text>
-      <text x="104" y="0" fill="#7c98a6" font-size="14" letter-spacing="1.2">·  PS5 13.60  /  PPSA97386</text>
+  <g clip-path="url(#frame)">
+  <rect width="1120" height="236" fill="url(#bg)"/>
+  <!-- Icona Soffio -->
+  <g transform="translate(45 38) scale(.15625)">
+    <defs>
+      <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a2621"/>
+        <stop offset="1" stop-color="#171410"/>
+      </linearGradient>
+    </defs>
+    <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#ink)"/>
+    <rect x="64.5" y="64.5" width="895" height="895" rx="207.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+    <path fill="#f7f3ec" d="M190 586C444 563 464 251 702 251C846 251 866 435 728 435C511 435 490 648 190 586Z"/>
+    <path fill="#62b8ff" d="M272 679C503 706 556 515 708 515C825 515 827 678 711 678C579 678 476 816 272 679Z"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="231" y="129" font-size="82" font-weight="700" letter-spacing="-3" fill="#f7f3ec">Marea</text>
+    <text x="237" y="172" font-size="22" font-weight="600" letter-spacing="3" fill="#62b8ff">PS5  ·  0.3</text>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <g class="crest" stroke="#f7f3ec">
+      <path d="M578 138 C795 227 801 -67 1150 62" stroke-width="15"/>
+      <path d="M611 126 C777 180 811 -93 1140 30" opacity=".45" stroke-width="3"/>
+      <path d="M653 113 C785 111 839 -116 1150 4" opacity=".24" stroke-width="2"/>
     </g>
-
-    <!-- Title & description -->
-    <g transform="translate(72, 138)" font-family="Arial, Helvetica, sans-serif">
-      <g transform="translate(-5 -55) scale(.068)">
-          <defs>
-            <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2a2621"/>
-              <stop offset="1" stop-color="#171410"/>
-            </linearGradient>
-          </defs>
-          <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#ink)"/>
-          <rect x="64.5" y="64.5" width="895" height="895" rx="207.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
-          <path fill="#f7f3ec" d="M190 586C444 563 464 251 702 251C846 251 866 435 728 435C511 435 490 648 190 586Z"/>
-          <path fill="#62b8ff" d="M272 679C503 706 556 515 708 515C825 515 827 678 711 678C579 678 476 816 272 679Z"/>
-      </g>
-      <text x="76" y="0" fill="#f4faf9" font-size="58" font-weight="700" letter-spacing="-1.6">Marea 0.3</text>
-      <text x="0" y="42" fill="#c7d8df" font-size="20">Build di prova indipendente per FLAC stereo locale</text>
-      <text x="0" y="70" fill="#95b0bc" font-size="20">e verifica di TIDAL Web dentro BrowserPS5.</text>
-    </g>
-
-    <!-- Minimal spec tags -->
-    <g transform="translate(72, 244)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
-      <rect x="0" y="0" width="178" height="30" rx="15" fill="#11232c" stroke="#22414f"/>
-      <text x="89" y="20" text-anchor="middle" fill="#b7ced7">FLAC 16b / 44,1 kHz</text>
-
-      <rect x="190" y="0" width="184" height="30" rx="15" fill="#11232c" stroke="#22414f"/>
-      <text x="282" y="20" text-anchor="middle" fill="#b7ced7">BrowserPS5 v1.0-rc17</text>
-
-      <rect x="386" y="0" width="204" height="30" rx="15" fill="#11232c" stroke="#22414f"/>
-      <text x="488" y="20" text-anchor="middle" fill="#68f2c8">Solo locale · no proxy</text>
-    </g>
-
-    <!-- 21-bar Marea waveform (same proportions as Marea/index.html e lab/package.py) -->
-    <g transform="translate(736, 0)" fill="url(#barGrad)">
-      <rect x="0"   y="148" width="10" height="24"  rx="5"><animate attributeName="height" values="18;32;18"   dur="2.8s" begin="0.00s" repeatCount="indefinite"/><animate attributeName="y" values="151;144;151" dur="2.8s" begin="0.00s" repeatCount="indefinite"/></rect>
-      <rect x="19"  y="136" width="10" height="48"  rx="5"><animate attributeName="height" values="38;60;38"   dur="2.8s" begin="0.12s" repeatCount="indefinite"/><animate attributeName="y" values="141;130;141" dur="2.8s" begin="0.12s" repeatCount="indefinite"/></rect>
-      <rect x="38"  y="118" width="10" height="84"  rx="5"><animate attributeName="height" values="64;98;64"   dur="2.8s" begin="0.24s" repeatCount="indefinite"/><animate attributeName="y" values="128;111;128" dur="2.8s" begin="0.24s" repeatCount="indefinite"/></rect>
-      <rect x="57"  y="130" width="10" height="60"  rx="5"><animate attributeName="height" values="46;74;46"   dur="2.8s" begin="0.36s" repeatCount="indefinite"/><animate attributeName="y" values="137;123;137" dur="2.8s" begin="0.36s" repeatCount="indefinite"/></rect>
-      <rect x="76"  y="142" width="10" height="36"  rx="5"><animate attributeName="height" values="28;50;28"   dur="2.8s" begin="0.48s" repeatCount="indefinite"/><animate attributeName="y" values="146;135;146" dur="2.8s" begin="0.48s" repeatCount="indefinite"/></rect>
-      <rect x="95"  y="124" width="10" height="72"  rx="5"><animate attributeName="height" values="56;88;56"   dur="2.8s" begin="0.60s" repeatCount="indefinite"/><animate attributeName="y" values="132;116;132" dur="2.8s" begin="0.60s" repeatCount="indefinite"/></rect>
-      <rect x="114" y="100" width="10" height="120" rx="5"><animate attributeName="height" values="92;134;92"  dur="2.8s" begin="0.72s" repeatCount="indefinite"/><animate attributeName="y" values="114;93;114"  dur="2.8s" begin="0.72s" repeatCount="indefinite"/></rect>
-      <rect x="133" y="82"  width="10" height="156" rx="5"><animate attributeName="height" values="118;168;118" dur="2.8s" begin="0.84s" repeatCount="indefinite"/><animate attributeName="y" values="101;76;101" dur="2.8s" begin="0.84s" repeatCount="indefinite"/></rect>
-      <rect x="152" y="106" width="10" height="108" rx="5"><animate attributeName="height" values="82;124;82"  dur="2.8s" begin="0.96s" repeatCount="indefinite"/><animate attributeName="y" values="119;98;119"  dur="2.8s" begin="0.96s" repeatCount="indefinite"/></rect>
-      <rect x="171" y="130" width="10" height="60"  rx="5"><animate attributeName="height" values="46;78;46"   dur="2.8s" begin="1.08s" repeatCount="indefinite"/><animate attributeName="y" values="137;121;137" dur="2.8s" begin="1.08s" repeatCount="indefinite"/></rect>
-      <rect x="190" y="142" width="10" height="36"  rx="5"><animate attributeName="height" values="28;50;28"   dur="2.8s" begin="1.20s" repeatCount="indefinite"/><animate attributeName="y" values="146;135;146" dur="2.8s" begin="1.20s" repeatCount="indefinite"/></rect>
-      <rect x="209" y="130" width="10" height="60"  rx="5"><animate attributeName="height" values="46;76;46"   dur="2.8s" begin="1.32s" repeatCount="indefinite"/><animate attributeName="y" values="137;122;137" dur="2.8s" begin="1.32s" repeatCount="indefinite"/></rect>
-      <rect x="228" y="112" width="10" height="96"  rx="5"><animate attributeName="height" values="72;112;72"  dur="2.8s" begin="1.44s" repeatCount="indefinite"/><animate attributeName="y" values="124;104;124" dur="2.8s" begin="1.44s" repeatCount="indefinite"/></rect>
-      <rect x="247" y="94"  width="10" height="132" rx="5"><animate attributeName="height" values="98;146;98"  dur="2.8s" begin="1.56s" repeatCount="indefinite"/><animate attributeName="y" values="111;87;111"  dur="2.8s" begin="1.56s" repeatCount="indefinite"/></rect>
-      <rect x="266" y="118" width="10" height="84"  rx="5"><animate attributeName="height" values="62;100;62"  dur="2.8s" begin="1.68s" repeatCount="indefinite"/><animate attributeName="y" values="129;110;129" dur="2.8s" begin="1.68s" repeatCount="indefinite"/></rect>
-      <rect x="285" y="136" width="10" height="48"  rx="5"><animate attributeName="height" values="36;64;36"   dur="2.8s" begin="1.80s" repeatCount="indefinite"/><animate attributeName="y" values="142;128;142" dur="2.8s" begin="1.80s" repeatCount="indefinite"/></rect>
-      <rect x="304" y="148" width="10" height="24"  rx="5"><animate attributeName="height" values="18;36;18"   dur="2.8s" begin="1.92s" repeatCount="indefinite"/><animate attributeName="y" values="151;142;151" dur="2.8s" begin="1.92s" repeatCount="indefinite"/></rect>
-      <rect x="323" y="136" width="10" height="48"  rx="5"><animate attributeName="height" values="36;62;36"   dur="2.8s" begin="2.04s" repeatCount="indefinite"/><animate attributeName="y" values="142;129;142" dur="2.8s" begin="2.04s" repeatCount="indefinite"/></rect>
-      <rect x="342" y="124" width="10" height="72"  rx="5"><animate attributeName="height" values="54;86;54"   dur="2.8s" begin="2.16s" repeatCount="indefinite"/><animate attributeName="y" values="133;117;133" dur="2.8s" begin="2.16s" repeatCount="indefinite"/></rect>
-      <rect x="361" y="142" width="10" height="36"  rx="5"><animate attributeName="height" values="26;48;26"   dur="2.8s" begin="2.28s" repeatCount="indefinite"/><animate attributeName="y" values="147;136;147" dur="2.8s" begin="2.28s" repeatCount="indefinite"/></rect>
-      <rect x="380" y="154" width="10" height="12"  rx="5"><animate attributeName="height" values="10;22;10"   dur="2.8s" begin="2.40s" repeatCount="indefinite"/><animate attributeName="y" values="155;149;155" dur="2.8s" begin="2.40s" repeatCount="indefinite"/></rect>
-    </g>
-
-    <!-- Bottom ambient signal baseline -->
-    <rect x="72" y="295" width="1056" height="2" rx="1" fill="#17303c"/>
-    <g clip-path="url(#lineClip)">
-      <rect x="-240" y="294" width="260" height="4" fill="url(#sweep)">
-        <animate attributeName="x" values="-240;1180" dur="5.8s" repeatCount="indefinite"/>
-      </rect>
+    <g class="swell" stroke="#62b8ff">
+      <path d="M633 187 C815 230 903 7 1150 105" stroke-width="24"/>
+      <path d="M675 217 C849 226 944 50 1150 149" opacity=".7" stroke-width="6"/>
+      <path d="M727 236 C887 222 963 94 1150 187" opacity=".4" stroke-width="3"/>
+      <path d="M816 242 C916 212 1021 147 1150 228" opacity=".25" stroke-width="2"/>
     </g>
   </g>
-
-  <rect x="1" y="1" width="1198" height="318" rx="24" fill="none" stroke="#1e3a46" stroke-width="1.5"/>
+  </g>
 </svg>

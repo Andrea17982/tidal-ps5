@@ -1,6 +1,6 @@
 # AGENTS.md — Marea (PS5)
 
-Contesto operativo per riprendere lo sviluppo di **Marea** (in precedenza `Signal`) in una nuova sessione AI senza perdere decisioni, vincoli, hash verificati o stato dei test. Per la guida utente completa vedi [README.md](README.md) e la cronologia preliminare in [lab/README.md](lab/README.md).
+Contesto operativo per riprendere lo sviluppo di **Marea** (in precedenza `Signal`) in una nuova sessione AI senza perdere decisioni, vincoli, hash verificati o stato dei test. Per la guida utente completa vedi [GUIDA.md](GUIDA.md) e la cronologia preliminare in [lab/README.md](lab/README.md).
 
 ## Obiettivo del progetto
 
@@ -23,7 +23,8 @@ Contesto operativo per riprendere lo sviluppo di **Marea** (in precedenza `Signa
 
 | Percorso | Ruolo |
 | --- | --- |
-| `README.md` | Guida aggiornata per Marea 0.3: uso su console, installazione di riferimento, risultati e ricompilazione |
+| `README.md` | Prova locale, anteprima TV e stato dello streaming |
+| `GUIDA.md` | Uso su console, installazione di riferimento, risultati e ricompilazione |
 | `Marea/` | Prototipo 0.1 (rinominato da `Signal/`): `index.html`, `avvia.py`, `Windows.cmd`, `stereo.flac`, `LEGGIMI.txt` |
 | `lab/` | Laboratorio locale, pipeline di build e test offline (sorgenti versionati) |
 | `lab/rebuild.ps1` | Pipeline completa di ricompilazione PS5 (`verify-browser.ps1` → clone BrowserPS5 → `headers.cjs` → `prepare-browser.py` → deps Python → `pack.mjs` → Docker `build-marea.sh` → `package.py` → ZIP) |
@@ -40,7 +41,7 @@ Contesto operativo per riprendere lo sviluppo di **Marea** (in precedenza `Signa
 | `lab/test.ps1` / `lab/build-ps5.ps1` | Test CMake Windows (VS 2022 x64) / build sonda C con SDK PS5 in Docker |
 | `lab/Marea.html` | Pagina TV autocontenuta (con FLAC base64) generata da `node lab/pack.mjs` |
 | `lab/README.md` | Cronologia delle prove precedenti alla compilazione 0.3 |
-| `assets/` | SVG leggeri animati usati nel README (`hero.svg`, `architecture.svg`) |
+| `assets/` | Banner animato Soffio, schema della guida e icona PS5 |
 | `output/` | `README.md` (snapshot 0.3), `SHA256SUMS.txt` (hash degli archivi Signal e Marea), `Marea-TV.png` (anteprima UI). Gli ZIP sono esclusi da git (74 MiB, riproducibili) |
 | `lab/build/` | **Esclusa da git.** Contiene cache download BrowserPS5, clone parziale WebKit, SDK estratto, dipendenze Python, build Windows/PS5, `package/PPSA97386/`, ZIP di build, `compile.log`, riferimento API PS5Upload (`api.json`, `api.md`) e script one-off (`official.cjs`, `preview.cjs`) |
 
@@ -87,6 +88,8 @@ Le patch vengono applicate solo nella copia temporanea `/tmp/poc` dentro il cont
 | `Signal-0.3-PS5.zip` (archivio pre-rinomina, 77.513.640 byte) | `11310AC9D52E88FA72EAD46AD1F50D763C6B515CE563499D8C91F45F7BCE1086` |
 
 ### Risultati già verificati
+
+- **Documentazione**. Controllati i link locali e il banner Soffio a 375 e 880 px, anche con animazioni ridotte.
 
 - **Soffio, 21 dicembre 2026**. Build locale con `./lab/rebuild.ps1`, ZIP verificato (33 voci, licenze, icona, HTML e binario Marea). Test JS e Chromium offline superati, inclusa la decodifica del logo. La pagina incorpora `Marea/soffio.svg`. Per aggiornare anche dashboard e splash esportare lo stesso SVG a 512×512 in `assets/icon0.png`. Nessun invio alla console.
 
