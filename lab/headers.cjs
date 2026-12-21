@@ -1,0 +1,25 @@
+const {execFileSync}=require('node:child_process')
+const fs=require('node:fs')
+const path=require('node:path')
+const folder=path.join(__dirname,'build','browser','webkit-api')
+fs.mkdirSync(folder,{recursive:true})
+const git=(...args)=>execFileSync('git',args,{cwd:folder,encoding:'utf8',maxBuffer:20000000}).trim()
+const rev='95075894acb3349f591612e69cb586e157acb09f'
+const upstream='https://github.com/WebKit/WebKit.git'
+if(!fs.existsSync(path.join(folder,'.git')))git('init','-q')
+if(!git('remote').split('\n').includes('origin'))git('remote','add','origin',upstream)
+if(git('remote','get-url','origin')!==upstream)throw Error('Unexpected WebKit repository')
+git('config','remote.origin.promisor','true')
+git('config','remote.origin.partialclonefilter','blob:none')
+if(!git('rev-parse','--is-inside-work-tree')) throw Error('Git workspace missing')
+if(!fs.existsSync(path.join(folder,'Source/WebKit/UIProcess/API/C/WKPage.h')))
+ git('fetch','--depth=1','--filter=blob:none','origin',rev)
+const files=git('ls-tree','-r',rev,'Source/WebKit','Source/JavaScriptCore').split('\n').filter(l=>/\/(WK|JS).*\.h$/.test(l)&&l.includes('/API/'))
+if(files.length!==498)throw Error('Unexpected headers')
+const ids=files.map(l=>l.split(/\s+/)[2])
+fs.writeFileSync(path.join(folder,'../headers.list'),files.map(l=>l.split('\t')[1]).join('\n')+'\n')
+if(!fs.existsSync(path.join(folder,'.headers-ready'))){
+ execFileSync('git',['fetch','--no-write-fetch-head','--no-tags','--depth=1','origin','--stdin'],{cwd:folder,input:ids.join('\n')+'\n',stdio:['pipe','inherit','inherit']})
+}
+git('restore','--source='+rev,'--worktree','--pathspec-from-file=../headers.list')
+fs.writeFileSync(path.join(folder,'.headers-ready'),rev)

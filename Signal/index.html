@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Signal · Prova audio PS5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091319;color:#f6faf9;font:2vw/1.45 Arial,sans-serif}
+main{width:88%;margin:5vw auto}header,footer{display:flex;justify-content:space-between;color:#a7bfca;font-size:1.55vw}
+b{color:#68f2c8;letter-spacing:.18em}section{margin:3vw 0;padding:4vw;border-radius:2vw;background:radial-gradient(circle at 85% 50%,#144e51,transparent 45%),#11232c;position:relative}
+h1{font-size:5.2vw;letter-spacing:-.05em;margin:0}p{color:#cad9df;margin:1vw 0 3vw;max-width:52vw}
+a,button{display:inline-block;text-decoration:none;border:none;background:#68f2c8;color:#091319;font:bold 1.8vw Arial;padding:1.4vw 2.4vw;border-radius:4vw;margin-right:1vw}
+button{color:white;background:#304653}a:focus,button:focus{outline:.25vw solid white;outline-offset:.45vw}
+aside{position:absolute;right:4vw;top:6vw;height:13vw;display:flex;align-items:center}
+i{width:.65vw;border-radius:1vw;background:#68f2c8;margin:.21vw}
+output{display:block;font-size:1.6vw;color:#c5d6db;margin-top:2.5vw}
+</style>
+<main><header><b>SIGNAL</b><span>PS5 · 13.60 &nbsp; / &nbsp; Prototipo indipendente</span></header>
+<section><aside aria-hidden="true"></aside><h1>TIDAL Web</h1>
+<p>Accedi sul sito ufficiale. Se il player si apre, scegli la qualità Alta e prova un brano intero.</p>
+<a href="https://listen.tidal.com/">Apri TIDAL ↗</a>
+<button type="button">Prova FLAC</button>
+<output aria-live="polite">Test locale · 16 bit / 44,1 kHz · Prima a sinistra, poi a destra</output>
+</section>
+<footer><span>← → &nbsp; Seleziona &nbsp; · &nbsp; Invio / ✕ &nbsp; Conferma</span><span id="mse"></span></footer>
+<audio preload="none" src="stereo.flac"></audio></main>
+<script>
+var $=function(s){return document.querySelector(s)},a=$('audio'),btn=$('button'),link=$('a'),out=$('output'),timer;
+[2,4,7,5,3,6,10,13,9,5,3,5,8,11,7,4,2,4,6,3,1].forEach(function(h){
+ var bar=document.createElement('i');bar.style.height=h+'vw';$('aside').appendChild(bar)
+});
+$('#mse').textContent='Media Source Extensions · '+(window.MediaSource?'presenti':'non rilevate');
+link.focus();
+document.addEventListener('keydown',function(e){
+ if(e.keyCode>=37&&e.keyCode<=40){e.preventDefault();(e.keyCode<39?link:btn).focus()}
+});
+function finish(msg){clearTimeout(timer);out.textContent=msg;btn.textContent='Prova FLAC'}
+function stop(){a.pause();finish('Test interrotto')}
+a.onended=function(){finish('File riprodotto. Hai sentito i due toni? La qualità di TIDAL va verificata nel player.')};
+a.onerror=function(){finish('Errore audio '+(a.error?a.error.code:'')+' · Verifica il file stereo.flac e il supporto FLAC.')};
+btn.onclick=function(){
+ if(!a.paused){stop();return}
+ if(a.error)a.load();
+ out.textContent='Riproduzione in corso…';btn.textContent='Ferma';
+ timer=setTimeout(function(){a.pause();finish('Tempo scaduto · Riproduzione non confermata')},8000);
+ var p=a.play();if(p&&p.catch)p.catch(function(){if(!a.error&&btn.textContent==='Ferma')finish('Avvio audio fallito. Riprova con il puntatore.')})
+};
+window.addEventListener('pagehide',stop);
+</script></html>

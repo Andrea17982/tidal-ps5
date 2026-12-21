@@ -1,0 +1,32 @@
+SIGNAL 0.1 | Test del player web TIDAL su PS5 13.60
+
+Questa pagina di prova apre https://listen.tidal.com/ nella stessa finestra.
+Richiede un browser sulla console che consenta di aprire un URL a scelta.
+Non installa un'app, non riceve le credenziali e non gestisce la sessione.
+Il sito TIDAL gestisce login, qualità e riproduzione.
+
+1. Estrai tutta la cartella sul computer. Serve Python 3.8 o successivo.
+   Collega PC e console alla stessa rete privata di fiducia.
+2. Su Windows apri Windows.cmd. Su macOS/Linux entra nella cartella dal
+   terminale ed esegui python3 avvia.py. Lascia la finestra aperta.
+   Se viene scelta la rete errata, passa l'IPv4 del PC come argomento,
+   per esempio python3 avvia.py 192.168.1.25 (su Windows usa py -3).
+3. Apri sulla console l'indirizzo stampato, inclusa la porta 8765.
+   Se necessario consenti l'accesso al server solo sulla rete privata.
+   In alternativa puoi servire index.html e stereo.flac insieme con un
+   server web locale già disponibile. Non esporre porte su Internet.
+4. Seleziona Prova FLAC con il puntatore o con le frecce e conferma.
+   A volume moderato dovresti sentire due toni, sinistro e poi destro.
+   Annota il messaggio e lo stato Media Source Extensions. Questi test
+   non certificano la compatibilità con lo streaming di TIDAL.
+5. Seleziona Apri TIDAL. Serve accesso Internet dalla console.
+   Se non puoi verificare il dominio ufficiale e la connessione HTTPS
+   oppure compare un avviso sul certificato, non inserire credenziali.
+   Con un abbonamento attivo prova la qualità Alta, verifica l'indicatore
+   del player e ascolta fino al passaggio al brano successivo.
+6. Chiudi il browser e ferma il server con Ctrl+C. La chiusura del server
+   da sola non interrompe la riproduzione sul sito ufficiale.
+
+Per riferire il risultato bastano stato del test, eventuale errore, qualità
+mostrata e durata riprodotta. Non condividere password, cookie, codici o log
+integrali. Il comportamento del DualSense dipende dal browser della console.

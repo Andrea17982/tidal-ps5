@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal • Prova audio locale</title>
+<style>
+body{background:#09141e;color:#eef8ff;font:clamp(20px,2.1vw,48px)/1.4 system-ui;margin:9vh 10vw}
+small,output{color:#75efcf} h1{font-size:2.2em;margin:.4em 0}
+button{color:inherit;background:#173043;border:none;font:inherit;border-radius:.5em;padding:.6em 1.4em;margin:1em .7em 1em 0}
+button:focus{outline:4px solid #75efcf;outline-offset:5px}
+output{display:block}footer{opacity:.75;font-size:.8em;margin-top:2em}
+</style>
+<small>SIGNAL　 /　 LAB 01</small>
+<h1>Prova audio locale</h1>
+<div>440 Hz　·　FLAC stereo　·　16 bit / 44,1 kHz　·　1 s</div>
+<audio src="tone.flac" preload="auto"></audio>
+<button autofocus>Riproduci</button><button>Ferma</button>
+<output aria-live="polite">In attesa</output>
+<footer></footer>
+<script>
+const audio=document.querySelector('audio'), buttons=document.querySelectorAll('button')
+const statusText=msg=>document.querySelector('output').textContent=msg
+audio.oncanplay=()=>{if(audio.paused && !audio.currentTime) statusText('Pronto')}
+audio.onplaying=()=>statusText('In riproduzione')
+audio.onended=()=>statusText('Riproduzione completata')
+audio.onerror=()=>statusText('Errore audio '+audio.error.code)
+buttons[0].onclick=async()=>{try{audio.currentTime=0;await audio.play()}catch(e){statusText(e.name)}}
+buttons[1].onclick=()=>{audio.pause();audio.currentTime=0;statusText('Fermo')}
+document.onkeydown=e=>{
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();buttons[Number(e.key==='ArrowRight')].focus()}
+}
+let last=[]
+function poll(){
+ const pad=navigator.getGamepads && Array.from(navigator.getGamepads()).find(p=>p && p.mapping==='standard')
+ if(pad){
+  const down=pad.buttons.map(b=>b.pressed)
+  const hit=i=>down[i]&&!last[i]
+  if(hit(14)) buttons[0].focus()
+  if(hit(15)) buttons[1].focus()
+  if(hit(0) && document.activeElement.matches('button')) document.activeElement.click()
+  if(hit(1)) buttons[1].click()
+  last=down
+ }else last=[]
+ requestAnimationFrame(poll)
+}
+document.querySelector('footer').textContent='← → e Invio　·　Gamepad API '+(navigator.getGamepads?'presente':'assente')+'　·　EME '+(navigator.requestMediaKeySystemAccess?'presente':'assente')
+poll()
+</script>
+</html>

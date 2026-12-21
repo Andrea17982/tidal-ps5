@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 286" width="1200" height="286" role="img" aria-label="Flusso runtime di Signal 0.3 su PS5">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1820"/>
+      <stop offset="100%" stop-color="#091319"/>
+    </linearGradient>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4f9e8f"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8f723b"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="284" rx="20" fill="url(#bg)" stroke="#1d3945" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(44, 42)" font-family="Arial, Helvetica, sans-serif">
+    <text x="0" y="0" fill="#68f2c8" font-size="12" font-weight="700" letter-spacing="3">FLUSSO RUNTIME</text>
+    <text x="1112" y="0" text-anchor="end" fill="#7c98a6" font-size="12">Nessun PC richiesto dopo l'installazione</text>
+  </g>
+
+  <!-- Connector paths -->
+  <path id="p1" d="M 244 150 L 306 150" fill="none" stroke="#31616b" stroke-width="2" marker-end="url(#arrowMint)"/>
+  <path id="p2" d="M 526 150 L 588 150" fill="none" stroke="#31616b" stroke-width="2" marker-end="url(#arrowMint)"/>
+  <path id="p3" d="M 808 134 C 844 134, 842 106, 876 106" fill="none" stroke="#3b7d70" stroke-width="2" marker-end="url(#arrowMint)"/>
+  <path id="p4" d="M 808 166 C 844 166, 842 198, 876 198" fill="none" stroke="#7c6336" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrowAmber)"/>
+
+  <!-- Animated pulses along paths -->
+  <circle r="3.5" fill="#68f2c8">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 244 150 L 306 150"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="#68f2c8">
+    <animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M 526 150 L 588 150"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="#68f2c8">
+    <animateMotion dur="2.1s" begin="1.1s" repeatCount="indefinite" path="M 808 134 C 844 134, 842 106, 876 106"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.1s" begin="1.1s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3" fill="#f0b866">
+    <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M 808 166 C 844 166, 842 198, 876 198"/>
+    <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.8;1" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Node 1: Dashboard -->
+  <g transform="translate(44, 102)">
+    <rect width="200" height="96" rx="14" fill="#11232c" stroke="#244352" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#f4faf9" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">Dashboard PS5</text>
+    <text x="20" y="58" fill="#68f2c8" font-family="ui-monospace, Consolas, monospace" font-size="13">PPSA97386</text>
+    <text x="20" y="79" fill="#90acb8" font-family="Arial, Helvetica, sans-serif" font-size="12">Avvio diretto (~11 s)</text>
+  </g>
+
+  <!-- Node 2: BrowserPS5 UI -->
+  <g transform="translate(306, 102)">
+    <rect width="220" height="96" rx="14" fill="#11232c" stroke="#244352" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#f4faf9" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">UI BrowserPS5</text>
+    <text x="20" y="58" fill="#68f2c8" font-family="ui-monospace, Consolas, monospace" font-size="13">browser.elf</text>
+    <text x="20" y="79" fill="#90acb8" font-family="Arial, Helvetica, sans-serif" font-size="12">Profilo isolato · login off</text>
+  </g>
+
+  <!-- Node 3: Shared WebKit -->
+  <g transform="translate(588, 102)">
+    <rect width="220" height="96" rx="14" fill="#11232c" stroke="#244352" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#f4faf9" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">WebKit condiviso</text>
+    <text x="20" y="58" fill="#68f2c8" font-family="ui-monospace, Consolas, monospace" font-size="13">libWebKit.so</text>
+    <text x="20" y="79" fill="#90acb8" font-family="Arial, Helvetica, sans-serif" font-size="12">Dipende da PPSA97024</text>
+  </g>
+
+  <!-- Target A: Local page -->
+  <g transform="translate(876, 68)">
+    <rect width="280" height="76" rx="14" fill="#10292b" stroke="#2e7e6c" stroke-width="1.5"/>
+    <circle cx="24" cy="28" r="4.5" fill="#68f2c8">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="38" y="33" fill="#f4faf9" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700">signal.html</text>
+    <text x="24" y="56" fill="#b4d5d0" font-family="Arial, Helvetica, sans-serif" font-size="12">FLAC base64 · Gamepad API · MSE/EME</text>
+  </g>
+
+  <!-- Target B: Official TIDAL Web -->
+  <g transform="translate(876, 160)">
+    <rect width="280" height="76" rx="14" fill="#1f1e19" stroke="#7c6336" stroke-width="1.5"/>
+    <circle cx="24" cy="28" r="4.5" fill="#f0b866"/>
+    <text x="38" y="33" fill="#f4faf9" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700">listen.tidal.com</text>
+    <text x="24" y="56" fill="#d9c6a3" font-family="Arial, Helvetica, sans-serif" font-size="12">301 → tidal.com · oggi HTTP 403</text>
+  </g>
+
+  <!-- Footer legend -->
+  <g transform="translate(44, 259)" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#7c98a6">
+    <circle cx="5" cy="-4" r="3.5" fill="#68f2c8"/>
+    <text x="16" y="0">attivo offline</text>
+    <circle cx="132" cy="-4" r="3.5" fill="#f0b866"/>
+    <text x="143" y="0">bloccato lato sito (nessun aggiramento)</text>
+    <text x="1112" y="0" text-anchor="end">Build: ./lab/rebuild.ps1 (Docker + ps5-payload-sdk v0.42)</text>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+# Build outputs, downloaded binaries, and temporary tool caches
+lab/build/
+output/*.zip
+*.zip
+*.elf
+*.so
+*.o
+*.pcm
+*.dds
+*.raw
+*.exe
+
+# Local browser/debug logs
+debug.log
+*.log
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
