@@ -156,4 +156,4 @@ node lab/serve.mjs <ip_ps5> <ip_pc>
 
 ## Documentazione GitHub · 22 dicembre 2026
 
-README bilingue con anteprima TV, prova offline e stato HTTP 403. Nessuna modifica alla build o prova su console.
+README bilingue con anteprima TV, prova offline e stato HTTP 403. Nessuna modifica alla build o prova su console. Entrambe le lingue usano il banner animato assets/hero.svg con l’icona originale Marea/soffio.svg.
