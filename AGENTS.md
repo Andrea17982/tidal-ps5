@@ -153,3 +153,7 @@ node lab/serve.mjs <ip_ps5> <ip_pc>
 - L'immagine Docker `evo-player/ps5-dev:llvm18-sdk-v0.42` è locale (condivisa con il progetto adiacente EVO Player) e non viene scaricata da Internet (`--network none`).
 - `PS5Upload` espone eventualmente un'API HTTP locale su `http://127.0.0.1:19113/api/version` (riferimento salvato localmente in `lab/build/api.md` e `lab/build/api.json`, ignorati da git).
 - La build non effettua alcun upload automatico verso la PS5.
+
+## Documentazione GitHub · 22 dicembre 2026
+
+README bilingue con anteprima TV, prova offline e stato HTTP 403. Nessuna modifica alla build o prova su console.
